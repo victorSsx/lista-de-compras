@@ -11,14 +11,20 @@ export const viewport: Viewport = {
   themeColor: "#080909",
 };
 
+// Aplica o tema salvo antes da pintura, evitando flash de tema errado.
+const themeScript = `try{var t=localStorage.getItem('lista-tema')||'dark';document.documentElement.setAttribute('data-theme',t);}catch(e){}`;
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <html lang="pt-BR">
-      <body>{children}</body>
+    <html lang="pt-BR" data-theme="dark">
+      <body>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {children}
+      </body>
     </html>
   );
 }

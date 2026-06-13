@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import ListItem from "@/components/ListItem";
+import ThemeToggle from "@/components/ThemeToggle";
 import type { Item } from "@/lib/types";
 import { formatBRL, loadItems, saveItems, subtotal, uid } from "@/lib/utils";
 
@@ -68,6 +69,9 @@ export default function Home() {
             <h1 className="brand-title">Lista de Compras</h1>
             <p className="tagline">Anote, marque ✓ e some os preços</p>
           </div>
+        </div>
+        <div className="topbar-actions">
+          <ThemeToggle />
         </div>
       </header>
 
