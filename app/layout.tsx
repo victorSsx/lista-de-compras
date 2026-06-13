@@ -5,6 +5,11 @@ export const metadata: Metadata = {
   title: "Lista de Compras",
   description:
     "Anote, marque os itens no carrinho e some os preços. Preto e dourado.",
+  appleWebApp: {
+    capable: true,
+    title: "Compras",
+    statusBarStyle: "black-translucent",
+  },
 };
 
 export const viewport: Viewport = {
