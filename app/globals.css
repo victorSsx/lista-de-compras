@@ -1,0 +1,494 @@
+@import "tailwindcss";
+
+/* Permite animar o ângulo da borda cônica da logo */
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+:root {
+  /* Tema escuro — identidade preto + dourado, texto off-white */
+  --bg: #080909;
+  --surface: #151616;
+  --surface-2: #1f201f;
+  --border: #f5f2ec1f;
+  --text: #f5f2ec;
+  --text-soft: #b9b7b0;
+  --text-faint: #7f878d;
+  --primary: #c7a447;
+  --primary-strong: #e1b842;
+  --on-primary: #0b0b0a;
+  --primary-soft: rgba(199, 164, 71, 0.14);
+  --income: #4ec48a;
+  --expense: #f0796f;
+  --expense-soft: rgba(240, 121, 111, 0.13);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 14px 36px rgba(0, 0, 0, 0.55);
+  --radius: 16px;
+  --radius-sm: 10px;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  color: var(--text);
+  background: radial-gradient(
+      55rem 55rem at 110% -10%,
+      rgba(199, 164, 71, 0.1),
+      transparent 60%
+    ),
+    radial-gradient(45rem 45rem at -10% 0%, rgba(199, 164, 71, 0.05), transparent 55%),
+    var(--bg);
+  background-attachment: fixed;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, "Apple Color Emoji",
+    "Segoe UI Emoji", sans-serif;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* ====== keyframes ====== */
+@keyframes spinAngle {
+  to {
+    --angle: 360deg;
+  }
+}
+@keyframes glowPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 14px rgba(199, 164, 71, 0.22);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(199, 164, 71, 0.55);
+  }
+}
+@keyframes floatBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+@keyframes logoIn {
+  from {
+    opacity: 0;
+    transform: scale(0.35) rotate(-30deg);
+  }
+  60% {
+    transform: scale(1.08) rotate(6deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+@keyframes titleIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes shimmer {
+  0% {
+    background-position: 150% 0;
+  }
+  100% {
+    background-position: -150% 0;
+  }
+}
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes slideLine {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+@keyframes pop {
+  from {
+    transform: scale(0.96);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes shine {
+  to {
+    left: 140%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+  }
+}
+
+/* ====== layout ====== */
+.app {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 22px 16px 44px;
+}
+
+/* ====== topbar / brand ====== */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+  margin-bottom: 28px;
+}
+.topbar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -14px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--primary), transparent);
+  background-size: 200% 100%;
+  opacity: 0.5;
+  animation: slideLine 5s linear infinite;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.brand-logo {
+  --angle: 0deg;
+  position: relative;
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  padding: 2px;
+  border-radius: 17px;
+  background: conic-gradient(
+    from var(--angle),
+    transparent 0%,
+    #9f741f 12%,
+    #ffd56b 28%,
+    #c7a447 44%,
+    transparent 60%,
+    transparent 100%
+  );
+  animation: logoIn 0.9s cubic-bezier(0.2, 0.85, 0.25, 1) both,
+    spinAngle 4.5s linear infinite, glowPulse 3.2s ease-in-out infinite;
+}
+.brand-logo-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 30%, #1a1b1a, #0a0b0a);
+  display: grid;
+  place-items: center;
+}
+.brand-logo-img {
+  width: 76%;
+  height: 76%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
+  animation: floatBob 4s ease-in-out infinite;
+}
+.brand-logo:hover {
+  animation-play-state: paused, paused, paused;
+}
+.brand-logo:hover .brand-logo-img {
+  transform: scale(1.1) rotate(-4deg);
+  transition: transform 0.35s cubic-bezier(0.2, 0.85, 0.25, 1);
+}
+.brand-text {
+  min-width: 0;
+}
+.brand-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(
+    100deg,
+    var(--text) 0%,
+    var(--text) 38%,
+    #ffe9a8 46%,
+    #c7a447 52%,
+    var(--text) 60%,
+    var(--text) 100%
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: titleIn 0.8s ease 0.15s both, shimmer 6.5s ease-in-out 1.2s infinite;
+}
+.tagline {
+  margin: 3px 0 0;
+  font-size: 13px;
+  color: var(--text-soft);
+  animation: fadeUp 0.8s ease 0.3s both;
+}
+
+/* ====== card ====== */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  animation: fadeUp 0.5s ease both;
+}
+
+/* ====== bars (add / total) ====== */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+}
+.bar-add {
+  border-bottom: 1px solid var(--border);
+}
+.bar-total {
+  border-top: 1px solid var(--border);
+  justify-content: space-between;
+  background: rgba(245, 242, 236, 0.02);
+}
+.add-icon {
+  color: var(--primary);
+  font-size: 18px;
+  line-height: 1;
+}
+
+/* ====== buttons ====== */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  background: var(--primary);
+  color: var(--on-primary);
+  border: 0;
+  padding: 9px 16px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.05s, box-shadow 0.2s;
+}
+.btn-primary:hover {
+  background: var(--primary-strong);
+  box-shadow: 0 8px 24px rgba(199, 164, 71, 0.35);
+}
+.btn-primary:active {
+  transform: translateY(1px);
+}
+.btn-primary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.5),
+    transparent
+  );
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+.btn-primary:hover:not(:disabled)::after {
+  animation: shine 0.85s ease;
+}
+.btn-ghost {
+  background: transparent;
+  border: 0;
+  color: var(--text-faint);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+.btn-ghost:hover {
+  color: var(--primary);
+}
+.btn-ghost.danger:hover {
+  color: var(--expense);
+}
+
+/* ====== list row ====== */
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  animation: fadeUp 0.32s ease both;
+}
+.row:last-child {
+  border-bottom: 0;
+}
+.check {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border: 1.5px solid var(--text-faint);
+  border-radius: 50%;
+  background: transparent;
+  color: transparent;
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+.check:hover {
+  border-color: var(--primary);
+}
+.check[data-on="true"] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+.row-name {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: var(--text);
+  font-size: 14px;
+}
+.row-name::placeholder {
+  color: var(--text-faint);
+}
+.row[data-done="true"] .row-name {
+  color: var(--text-faint);
+  text-decoration: line-through;
+}
+
+/* mini number/price fields */
+.field-mini {
+  background: rgba(245, 242, 236, 0.06);
+  color: var(--text);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  outline: 0;
+  font-size: 13px;
+  padding: 5px 6px;
+  transition: border-color 0.15s, background 0.15s;
+}
+.field-mini:focus {
+  border-color: var(--primary);
+  background: var(--surface-2);
+}
+.qty {
+  width: 46px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.price-wrap {
+  position: relative;
+  width: 94px;
+  flex-shrink: 0;
+}
+.price-prefix {
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 11px;
+  color: var(--text-faint);
+  pointer-events: none;
+}
+.price {
+  width: 100%;
+  text-align: right;
+  padding-left: 26px;
+}
+.del {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  color: var(--text-faint);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s;
+}
+.del:hover {
+  color: var(--expense);
+  background: var(--expense-soft);
+}
+
+/* ====== add input ====== */
+.add-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: var(--text);
+  font-size: 14px;
+}
+.add-input::placeholder {
+  color: var(--text-faint);
+}
+
+/* ====== empty / loading ====== */
+.empty {
+  padding: 48px 16px;
+  text-align: center;
+}
+.empty-emoji {
+  font-size: 40px;
+}
+.muted {
+  color: var(--text-soft);
+}
+.faint {
+  color: var(--text-faint);
+}
